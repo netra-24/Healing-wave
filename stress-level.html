@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Level Test | Healing Wave</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Becken+Neue&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Inherit from main CSS variables */
+        :root {
+            --primary: #081F5C;
+            --secondary: #3a7577;
+            --accent: #FFDB58;
+            --light: #F2F0DE;
+            --light-gray: #D7DEE6;
+            --dark: #333;
+        }
+
+        /* Body and main structure */
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            max-width: 414px;
+            margin: 0 auto;
+            padding-top: 130px; /* For fixed header */
+        }
+
+        main {
+            padding: 0 20px;
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            background: white;
+            border-radius: 16px;
+            padding: 25px 20px;
+            margin: 20px 0 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 6px;
+            background: var(--light-gray);
+            margin-bottom: 25px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--secondary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Quiz Intro */
+        .quiz-intro {
+            margin-bottom: 30px;
+        }
+
+        .quiz-intro h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Becken Neue', sans-serif;
+            font-size: 1.6rem;
+        }
+
+        .quiz-intro h3 {
+            color: var(--secondary);
+            margin: 20px 0 10px;
+            font-size: 1.2rem;
+            font-family: 'Becken Neue', sans-serif;
+        }
+
+        .quiz-intro p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .quiz-intro strong {
+            color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            min-height: 44px;
+            line-height: 44px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: 'Josefin Sans', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 219, 88, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Question Container */
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            color: var(--primary);
+        }
+
+        /* Options */
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            background: white;
+        }
+
+        .option:hover {
+            background: rgba(58, 117, 119, 0.05);
+            border-color: var(--secondary);
+        }
+
+        .option.selected {
+            background: rgba(58, 117, 119, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary);
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .nav-buttons .btn {
+            flex: 1;
+        }
+
+        /* Results */
+        .results-container {
+            background: rgba(242, 240, 222, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .results-score {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Becken Neue', sans-serif;
+        }
+
+        .results-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .results-description strong {
+            color: var(--primary);
+        }
+
+        /* Suggestions */
+        .suggestions h3 {
+            color: var(--primary);
+            margin: 25px 0 15px;
+            font-family: 'Becken Neue', sans-serif;
+            font-size: 1.3rem;
+        }
+
+        .suggestions ul {
+            padding-left: 20px;
+            margin: 0 0 25px;
+        }
+
+        .suggestions li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+            color: var(--dark);
+        }
+
+        .suggestions li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+            line-height: 1.5;
+        }
+
+        .disclaimer strong {
+            color: var(--primary);
+        }
+
+        /* Screen Visibility */
+        #resultsScreen {
+            display: none;
+        }
+
+        #quizScreen {
+            display: none;
+        }
+
+        #introScreen {
+            display: block;
+        }
+
+        /* Touch optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .btn,
+            .option {
+                cursor: default;
+            }
+            
+            .btn:active,
+            .option:active {
+                opacity: 0.8;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .btn:hover,
+            .option:hover {
+                transform: none !important;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 414px) {
+            .quiz-container {
+                padding: 20px 15px;
+            }
+            
+            .question-text {
+                font-size: 1rem;
+            }
+            
+            .option {
+                padding: 12px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header - Reusing your fixed header structure -->
+    <header class="show">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="public/logo.jpg" alt="Healing Wave Logo" class="logo">
+                <div class="title-container">
+                    <h1>Stress Level Test</h1>
+                    <p class="slogan">Evaluate your current stress levels</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="calming-sessions.html">Calming Sessions</a></li>
+                    <li><a href="quizzes.html" class="active">Quizzes</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="quiz-container">
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+
+            <div id="introScreen">
+                <div class="quiz-intro">
+                    <h2>Stress Level Assessment</h2>
+                    <h3>What Is Stress?</h3>
+                    <p>Stress is a natural psychological and physiological response to challenges or demands. While short-term stress can be motivating, chronic or unmanaged stress can negatively impact both mental and physical health.</p>
+                    
+                    <h3>Overview:</h3>
+                    <p>This assessment is designed to evaluate your current stress levels and explore how stress may be influencing your daily life.</p>
+                    
+                    <h3>Common Causes:</h3>
+                    <p>Stress can stem from various sources, including work-related pressures, personal relationships, financial difficulties, or significant life transitions. If prolonged, stress may contribute to issues such as anxiety, sleep disturbances, and other health complications.</p>
+                    
+                    <h3>Purpose of the Assessment:</h3>
+                    <p>This tool helps you gain insight into your stress level and identifies potential areas of concern. Based on your responses, you will receive suggestions to better manage and reduce stress, promoting overall well-being.</p>
+                    
+                    <p><strong>Instructions:</strong> Please indicate how much you agree with each statement based on your experiences over the past month.</p>
+                </div>
+                <button class="btn" onclick="startQuiz()">Begin Test</button>
+            </div>
+
+            <div id="quizScreen">
+                <div class="question-container">
+                    <div class="question-number">Question <span id="currentQuestion">1</span> of 10</div>
+                    <div class="question-text" id="questionText"></div>
+                    <div class="options-container" id="optionsContainer"></div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()" disabled>Previous</button>
+                    <button class="btn" id="nextBtn" onclick="nextQuestion()">Next</button>
+                </div>
+            </div>
+
+            <div id="resultsScreen">
+                <h2 style="color: var(--primary); font-family: 'Becken Neue', sans-serif; margin-bottom: 20px;">Your Stress Level Results</h2>
+                <div class="results-container">
+                    <div class="results-score">Your Score: <span id="scoreValue">0</span> out of 40</div>
+                    <div class="results-description" id="resultsDescription"></div>
+                </div>
+                <div class="suggestions">
+                    <h3>Stress Management Suggestions</h3>
+                    <ul id="suggestionsList"></ul>
+                </div>
+                <div class="disclaimer">
+                    <p><strong>Disclaimer:</strong> This assessment is not a diagnostic tool. If your results suggest high stress levels, consider consulting with a mental health professional for support and guidance.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer - Reusing your footer structure -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Healing Wave</h3>
+                <p>Your companion in mental wellness</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="calming-sessions.html">Sessions</a></li>
+                    <li><a href="quizzes.html">Quizzes</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Healing Wave. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Disappearing Header JavaScript
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scrolling down & past 100px - hide header
+                header.classList.add('hide');
+                header.classList.remove('show');
+            } else {
+                // Scrolling up - show header
+                header.classList.add('show');
+                header.classList.remove('hide');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Quiz Questions
+        const questions = [
+            { question: "I often feel overwhelmed by my responsibilities.", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] },
+            { question: "I struggle to fall or stay asleep due to worry or anxiety.", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] },
+            { question: "I frequently experience headaches, muscle tension, or other physical symptoms of stress.", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] },
+            { question: "I find it difficult to relax, even during leisure time.", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] },
+            { question: "I feel easily irritated or short-tempered.", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] },
+            { question: "I have trouble focusing or staying attentive to tasks.", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] },
+            { question: "I frequently worry about future events or outcomes.", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] },
+            { question: "I notice changes in my eating habits when under stress.", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] },
+            { question: "I often feel emotionally drained by the end of the day.", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] },
+            { question: "I tend to withdraw from social activities because of stress.", options: ["Strongly Agree", "Agree", "Neutral", "Disagree", "Strongly Disagree"] }
+        ];
+
+        let currentQuestion = 0;
+        let answers = Array(questions.length).fill(null);
+
+        function startQuiz() {
+            document.getElementById('introScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('currentQuestion').textContent = currentQuestion + 1;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (answers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                const optionId = `q${currentQuestion}_${index}`;
+                optionElement.innerHTML = `
+                    <input type="radio" name="q${currentQuestion}" id="${optionId}" value="${index}" 
+                        ${answers[currentQuestion] === index ? 'checked' : ''}>
+                    <label for="${optionId}">${option}</label>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+                
+                // Make label clickable
+                const label = optionElement.querySelector('label');
+                if (label) {
+                    label.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        selectOption(index);
+                    });
+                }
+            });
+            
+            updateProgressBar();
+            updateNavButtons();
+        }
+
+        function selectOption(index) {
+            answers[currentQuestion] = index;
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                if (i === index) {
+                    opt.classList.add('selected');
+                    const radio = opt.querySelector('input[type="radio"]');
+                    if (radio) radio.checked = true;
+                } else {
+                    opt.classList.remove('selected');
+                }
+            });
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = 
+                currentQuestion === questions.length - 1 ? 'See Results' : 'Next';
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+            
+            // Calculate score (4 points for Strongly Agree down to 0 for Strongly Disagree)
+            const score = answers.reduce((sum, answer) => sum + (answer !== null ? (4 - answer) : 0), 0);
+            const maxScore = questions.length * 4;
+            
+            document.getElementById('scoreValue').textContent = score;
+            
+            let resultText = '';
+            let suggestions = [];
+            
+            if (score <= 10) {
+                resultText = "Your stress levels appear to be <strong>low</strong>. You're managing your responsibilities well with minimal stress impact.";
+                suggestions = [
+                    "Continue practicing good work-life balance",
+                    "Maintain your healthy coping strategies",
+                    "Be mindful of early stress signs"
+                ];
+            } else if (score <= 20) {
+                resultText = "Your stress levels are <strong>moderate</strong>. You experience some stress that may benefit from additional management techniques.";
+                suggestions = [
+                    "Practice regular relaxation techniques",
+                    "Try time management strategies",
+                    "Incorporate physical activity into your routine",
+                    "Consider journaling to process stressors"
+                ];
+            } else if (score <= 30) {
+                resultText = "Your stress levels are <strong>high</strong>. Stress is significantly impacting your life and may benefit from active management.";
+                suggestions = [
+                    "Prioritize self-care activities daily",
+                    "Learn and practice mindfulness meditation",
+                    "Consider talking to a therapist",
+                    "Evaluate and reduce unnecessary commitments",
+                    "Practice deep breathing exercises"
+                ];
+            } else {
+                resultText = "Your stress levels are <strong>very high</strong>. Chronic stress may be affecting your health and wellbeing.";
+                suggestions = [
+                    "Consult with a mental health professional",
+                    "Implement a consistent stress-reduction routine",
+                    "Consider medical evaluation for stress symptoms",
+                    "Practice progressive muscle relaxation",
+                    "Establish clear boundaries in work/personal life",
+                    "Explore stress management workshops"
+                ];
+            }
+            
+            document.getElementById('resultsDescription').innerHTML = resultText;
+            
+            const suggestionsList = document.getElementById('suggestionsList');
+            suggestionsList.innerHTML = '';
+            suggestions.forEach(suggestion => {
+                const li = document.createElement('li');
+                li.textContent = suggestion;
+                suggestionsList.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Quizzes | Healing Wave</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Becken+Neue&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Additional styles for the new elements */
+        .current-mood-card {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(108, 92, 231, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .current-mood-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-family: 'Becken Neue', sans-serif;
+        }
+        
+        .current-mood-card p {
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+        
+        .btn-know-now {
+            background-color: white;
+            color: #6c5ce7;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-know-now:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="C:\Users\deran\Healing-wave\public\logo.jpg" alt="Healing Wave Logo" class="logo">
+                <div class="title-container">
+                    <h1>Welcome to Healing Wave</h1>
+                    <p class="slogan">Your journey to inner peace begins here.</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="calming-sessions.html">Calming Sessions</a></li>
+                    <li><a href="quizzes.html" class="active">Quizzes</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h2>Wellness Quizzes</h2>
+            <p>Gain insights into your mental well-being</p>
+        </section>
+
+        <section class="content-section">
+            <div class="section-intro">
+                <h3>Why Take These Quizzes?</h3>
+                <p>Our wellness quizzes are designed to help you better understand your mental and emotional state. While not diagnostic tools, they can provide valuable insights and help you identify areas where you might benefit from additional support or self-care practices.</p>
+                
+                <div class="benefits-box">
+                    <h4>Benefits of Self-Assessment:</h4>
+                    <ul>
+                        <li>Increased self-awareness about your mental health</li>
+                        <li>Identification of potential areas for improvement</li>
+                        <li>Guidance toward appropriate resources</li>
+                        <li>Tracking progress over time</li>
+                        <li>Starting point for conversations with professionals</li>
+                    </ul>
+                </div>
+
+                <!-- Added Current Mood Quiz Card -->
+                <div class="current-mood-card">
+                    <h4>Not Sure Where to Start?</h4>
+                    <p>Take our quick Current Mood Quiz to understand your emotional state right now. We'll help identify what you might be feeling and suggest the most appropriate resources for you.</p>
+                    <a href="mood.html" class="btn-know-now">Know Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="quizzes-container">
+                <h3>Available Assessments</h3>
+                <div class="quiz-grid">
+                    <div class="quiz-card">
+                        <div class="quiz-icon" style="background-color: #3498db;">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Stress Level Test</h4>
+                        <p>Evaluate your current stress levels and get coping suggestions</p>
+                        <a href="stress-level.html" class="btn btn-primary">Take Quiz</a>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-icon" style="background-color: #e74c3c;">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h4>Anxiety Screening</h4>
+                        <p>Assess symptoms that might relate to anxiety</p>
+                        <a href="anxiety-test.html" class="btn btn-primary">Take Quiz</a>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-icon" style="background-color: #2ecc71;">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <h4>Depression Test</h4>
+                        <p>Check for signs of depression and get support resources</p>
+                        <a href="depression-test.html" class="btn btn-primary">Take Quiz</a>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-icon" style="background-color: #f39c12;">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>Self-Esteem Check</h4>
+                        <p>Explore your self-perception and confidence</p>
+                        <a href="self-esteem-test.html" class="btn btn-primary">Take Quiz</a>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-icon" style="background-color: #9b59b6;">
+                            <i class="fas fa-retweet"></i>
+                        </div>
+                        <h4>OCD Symptoms</h4>
+                        <p>Identify patterns that might relate to OCD</p>
+                        <a href="ocd-test.html" class="btn btn-primary">Take Quiz</a>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-icon" style="background-color: #1abc9c;">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>ADHD Traits</h4>
+                        <p>Assess attention and focus patterns</p>
+                        <a href="adhd-test.html" class="btn btn-primary">Take Quiz</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="disclaimer-box">
+                <h3>Important Note:</h3>
+                <p>This quiz is designed to help you reflect on your current mental and emotional state. Based on your responses, we may offer general tips to support your well-being. However, this quiz is not a diagnostic tool and is not created by licensed professionals.</p>
+                <p>If your results suggest signs of a mental health concern, please consider sharing them with a licensed therapist or mental health provider. A professional can help you better understand your feelings, offer personalized guidance, and support you on your journey. With time, care, and the right help, managing symptoms and leading a fulfilling life is absolutely possible.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Healing Wave</h3>
+                <p>Your companion in mental wellness</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="calming-sessions.html">Sessions</a></li>
+                    <li><a href="quizzes.html">Quizzes</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Healing Wave. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js.main.js"></script>
+</body>
+</html>

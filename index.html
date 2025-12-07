@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healing Wave</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Becken+Neue&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Base Mobile-First Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background-color: #F2F0DE;
+            color: #333;
+            line-height: 1.6;
+            max-width: 414px;
+            margin: 0 auto;
+            padding-top: 120px; /* Increased for taller header */
+        }
+        
+        /* Header Styles with Disappearing Effect - INCREASED HEIGHT */
+        header {
+            background-color: #081F5C;
+            color: #F2F0DE;
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 414px;
+            height: 120px; /* Increased from 100px to 120px */
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            overflow: visible; /* Changed from hidden */
+        }
+        
+        /* Header disappears when scrolling up */
+        header.hide {
+            transform: translateX(-50%) translateY(-100%);
+        }
+        
+        /* Header shows when scrolling down */
+        header.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .header-container {
+            height: 100%;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .logo {
+            height: 60px;
+            width: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid #F2F0DE;
+        }
+        
+        .title-container h1 {
+            font-family: 'Becken Neue', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            color: #F2F0DE;
+            line-height: 1.2;
+            white-space: normal;
+            overflow: visible;
+        }
+        
+        .slogan {
+            font-size: 0.9rem;
+            color: #FFDB58;
+            font-style: italic;
+            line-height: 1.2;
+        }
+        
+        /* Navigation - Adjusted for taller header */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 5px;
+        }
+        
+        nav ul li {
+            flex: 1;
+        }
+        
+        nav a {
+            display: block;
+            padding: 10px 8px;
+            font-weight: 600;
+            border-radius: 10px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            min-height: 40px;
+            line-height: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover, nav a.active {
+            color: #FFDB58;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 16px;
+            margin: 20px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slider-container {
+            position: relative;
+            height: 100%;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(8, 31, 92, 0.8));
+            color: white;
+            padding: 20px;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+        }
+        
+        .slide-content h2 {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 8px;
+            font-family: 'Becken Neue', sans-serif;
+        }
+        
+        .slide-content p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .slider-controls {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .slider-controls button {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+        
+        .slider-controls button:hover {
+            background-color: #FFDB58;
+            color: #081F5C;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 0 20px;
+        }
+        
+        /* Summary Section */
+        #summary {
+            margin-bottom: 20px;
+        }
+        
+        .content-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .text-content {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .text-content p {
+            margin-bottom: 15px;
+        }
+        
+        .text-content strong {
+            color: #081F5C;
+            font-size: 1.1rem;
+        }
+        
+        .text-content h3 {
+            font-size: 1.4rem;
+            color: #081F5C;
+            margin: 20px 0 10px;
+            font-family: 'Becken Neue', sans-serif;
+        }
+        
+        .text-content h4 {
+            font-size: 1.2rem;
+            color: #3a7577;
+            margin: 15px 0 8px;
+        }
+        
+        .text-content em {
+            color: #3a7577;
+            font-style: italic;
+        }
+        
+        .text-content ul {
+            margin: 15px 0 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .text-content li {
+            padding-left: 8px;
+        }
+        
+        /* Image Content */
+        .image-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .image-box {
+            border: 1px solid #D7DEE6;
+            border-radius: 12px;
+            padding: 14px;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .image-box img {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+        
+        .image-caption {
+            text-align: center;
+            padding: 10px 0 4px;
+            color: #3a7577;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+        
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #3a7577;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            color: #081F5C;
+            font-family: 'Becken Neue', sans-serif;
+        }
+        
+        .feature-card p {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: #081F5C;
+            color: white;
+            padding: 0 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            min-height: 44px;
+            line-height: 44px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #FFDB58;
+            color: #081F5C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 219, 88, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #081F5C;
+            color: #F2F0DE;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            margin-top: 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            padding: 25px 20px;
+            text-align: center;
+        }
+        
+        .footer-section h3 {
+            color: #F2F0DE;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-family: 'Becken Neue', sans-serif;
+        }
+        
+        .footer-section p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .footer-section a {
+            color: rgba(242, 240, 222, 0.9);
+            text-decoration: none;
+            padding: 8px 0;
+            display: block;
+            min-height: 44px;
+            line-height: 28px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: #FFDB58;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .social-icons a {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #F2F0DE;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: #FFDB58;
+            color: #081F5C;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 15px;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* ===== TOUCH OPTIMIZATIONS ===== */
+        @media (hover: none) and (pointer: coarse) {
+            .btn,
+            nav a,
+            .feature-card,
+            .slider-controls button,
+            .social-icons a {
+                cursor: default;
+            }
+            
+            .btn:active,
+            nav a:active {
+                opacity: 0.8;
+            }
+        }
+        
+        /* ===== REDUCED MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .image-box:hover,
+            .feature-card:hover,
+            .btn:hover,
+            .social-icons a:hover {
+                transform: none !important;
+            }
+            
+            header {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with JavaScript classes for disappearing effect -->
+    <header class="show">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="public\logo.jpg" alt="Healing Wave Logo" class="logo">
+                <div class="title-container">
+                    <h1>Welcome to Healing Wave</h1>
+                    <p class="slogan">Your journey to inner peace begins here.</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="calming-sessions.html">Calming Sessions</a></li>
+                    <li><a href="quizzes.html">Quizzes</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Slider -->
+        <div class="hero-slider">
+            <div class="slider-container">
+                <div class="slide active" style="background-image: url('public/images/hero1.png')">
+                    <div class="slide-content">
+                        <h2>Find Your Balance</h2>
+                        <p>Discover tools for mental wellness</p>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('public/images/hero2.png')">
+                    <div class="slide-content">
+                        <h2>Guided Relaxation</h2>
+                        <p>Expert-led calming sessions</p>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('public/images/hero3.png')">
+                    <div class="slide-content">
+                        <h2>Understand Yourself</h2>
+                        <p>Take our wellness quizzes</p>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <section id="summary">
+            <h2>About Healing Wave</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p><strong>Welcome to Healing Wave</strong></p>
+                    <p>At Healing Wave, we believe that mental wellness is a journey—one that deserves care, support, and gentle encouragement. We're more than just a platform; we're your digital sanctuary for relaxation, emotional balance, and inner peace. Our mission is to empower you to take control of your mental well-being, one wave of calm at a time.</p>
+                    
+                    <h3>What We Offer</h3>
+                    
+                    <h4>🌿 Calming Sessions</h4>
+                    <p>Ease your mind and body with our carefully curated selection of <em>soothing music, ambient nature sounds, and guided meditation sessions</em>. Designed by wellness experts and mindfulness coaches, each session supports deep relaxation, better sleep, and enhanced emotional clarity.</p>
+                    
+                    <h4>🧠 Mental Health Quizzes & Self-Assessments</h4>
+                    <p>Take insightful, research-based <em>quizzes</em> to better understand your current mental state. Whether you're exploring symptoms of anxiety, burnout, or emotional fatigue, our assessments provide a safe, stigma-free starting point toward self-awareness and healing.</p>
+                    
+                    <h4>📞 Helpline & Crisis Support</h4>
+                    <p>Your well-being matters—always. Access <em>24/7 helpline services</em>, chat support, and directories of certified professionals. Whether you need immediate help or are seeking long-term therapeutic guidance, our helpline connects you to trusted mental health resources.</p>
+                    
+                    <h3>How We Can Help</h3>
+                    <p>Life can get overwhelming—but you don't have to face it alone. Whether you're feeling stressed, anxious, emotionally drained, or just need a break from daily noise, Healing Wave is here to support you with:</p>
+                    <ul>
+                        <li>Listen to calming audio to relax and refocus</li>
+                        <li>Take mood-based quizzes to understand your mental state</li>
+                        <li>Get instant suggestions based on your quiz results</li>
+                        <li>Access trusted mental health helplines for further support</li>
+                        <li>Enjoy a private, safe, and data-free experience.</li>
+                    </ul>
+                    <p>Our platform is built on empathy, science, and simplicity—so that anyone, regardless of age or experience, can find peace and clarity. Start your healing journey today. One breath. One moment. One wave at a time.</p>
+                </div>
+                <div class="image-content">
+                    <!-- All images now have the same box styling -->
+                    <div class="image-box">
+                        <img src="public\meditation.jpg" alt="Peaceful meditation">
+                        <div class="image-caption">Mindful Meditation Practice</div>
+                    </div>
+                    <div class="image-box">
+                        <img src="public\beach_and_forest.jpg" alt="Nature scene">
+                        <div class="image-caption">Nature Therapy</div>
+                    </div>
+                    <div class="image-box">
+                        <img src="public\girl_reading_book.jpg" alt="Relaxation">
+                        <div class="image-caption">Reading for Relaxation</div>
+                    </div>
+                    <div class="image-box">
+                        <img src="public\girl_on_grass.jpg" alt="Mindfulness">
+                        <div class="image-caption">Outdoor Mindfulness</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-spa"></i>
+                <h3>Calming Sessions</h3>
+                <p>Guided meditations and relaxing soundscapes</p>
+                <a href="calming-sessions.html" class="btn">Explore</a>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-clipboard-check"></i>
+                <h3>Wellness Quizzes</h3>
+                <p>Assess your mental health with our tests</p>
+                <a href="quizzes.html" class="btn">Try Now</a>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Helpline</h3>
+                <p>Immediate support and crisis resources</p>
+                <a href="contact.html" class="btn">Get Help</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Healing Wave</h3>
+                <p>Your companion in mental wellness</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="calming-sessions.html">Sessions</a></li>
+                    <li><a href="quizzes.html">Quizzes</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Healing Wave. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Disappearing Header JavaScript
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scrolling down & past 100px - hide header
+                header.classList.add('hide');
+                header.classList.remove('show');
+            } else {
+                // Scrolling up - show header
+                header.classList.add('show');
+                header.classList.remove('hide');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Hero Slider Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Select elements
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.querySelector('.prev');
+            const nextBtn = document.querySelector('.next');
+            const slider = document.querySelector('.hero-slider');
+            let currentSlide = 0;
+
+            // Function to show slide
+            function showSlide(n) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                currentSlide = (n + slides.length) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+
+            // Next & Previous slide functions
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+
+            function prevSlide() {
+                showSlide(currentSlide - 1);
+            }
+
+            // Auto-rotate slides every 5 seconds
+            let slideInterval = setInterval(nextSlide, 5000);
+
+            // Pause auto-rotation on hover/touch
+            if (slider) {
+                slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                slider.addEventListener('mouseleave', () => {
+                    clearInterval(slideInterval);
+                    slideInterval = setInterval(nextSlide, 5000);
+                });
+                
+                slider.addEventListener('touchstart', () => clearInterval(slideInterval));
+                slider.addEventListener('touchend', () => {
+                    clearInterval(slideInterval);
+                    slideInterval = setInterval(nextSlide, 5000);
+                });
+            }
+
+            // Button controls
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    nextSlide();
+                    clearInterval(slideInterval);
+                    slideInterval = setInterval(nextSlide, 5000);
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    prevSlide();
+                    clearInterval(slideInterval);
+                    slideInterval = setInterval(nextSlide, 5000);
+                });
+            }
+
+            // Initialize first slide
+            showSlide(0);
+        });
+    </script>
+</body>
+</html>

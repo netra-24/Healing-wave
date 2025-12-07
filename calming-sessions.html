@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calming Sessions | Healing Wave</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Becken+Neue&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Your existing styles remain the same */
+        .session-description {
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+        .session-features {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        .session-features li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 25px;
+        }
+        .session-features li:before {
+            content: "•";
+            position: absolute;
+            left: 10px;
+            color: #3498db;
+            font-weight: bold;
+        }
+         main {
+            padding-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="C:\Users\deran\Healing-wave\public\logo.jpg" alt="Healing Wave Logo" class="logo">
+                <div class="title-container">
+                    <h1>Welcome to Healing Wave</h1>
+                    <p class="slogan">Your journey to inner peace begins here.</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="calming-sessions.html" class="active">Calming Sessions</a></li>
+                    <li><a href="quizzes.html">Quizzes</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h2>Calming Sessions</h2>
+            <p>Find your peace through guided relaxation and soothing sounds</p>
+        </section>
+
+        <section class="content-section">
+            <div class="section-intro">
+                <h3>The Power of Calming Sessions</h3>
+                <p>Our calming sessions are thoughtfully created to help you <em>relax your mind, soothe your body, and reconnect with the present moment</em>. Whether you're winding down after a long day or seeking clarity and focus, these sessions offer a gentle escape from the noise of everyday life.</p>
+                
+                <div class="benefits-box">
+                    <h4>Regular use of calming sessions may:</h4>
+                    <ul class="session-features">
+                        <li>Reduce stress and anxiety</li>
+                        <li>Improve focus and mental clarity</li>
+                        <li>Enhance sleep quality</li>
+                        <li>Lower blood pressure and promote emotional balance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sessions-container">
+                <h3>Explore Our Soundscapes</h3>
+                <p>Choose from a variety of nature-inspired and instrumental audio experiences designed to guide you toward tranquility.</p>
+                
+                <div class="session-category">
+                    <h4><i class="fas fa-tree"></i> Nature Sounds</h4>
+                    <p>Surround yourself with the serene symphony of the natural world.</p>
+                    <div class="session-grid">
+                        <div class="session-card">
+                            <div class="session-icon" style="background-color: #3a7577;">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <h5>Ocean Waves</h5>
+                            <div class="session-description">Gentle waves to wash away stress and tension</div>
+                            <button class="btn play-btn" onclick="window.location.href='ocean-waves.html'">Play Session</button>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-icon" style="background-color: #4a8f29;">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h5>Forest Ambience</h5>
+                            <div class="session-description">Soothing bird songs and rustling leaves from deep woods</div>
+                            <button class="btn play-btn" onclick="window.location.href='forest-ambience.html'">Play Session</button>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-icon" style="background-color: #2980b9;">
+                                <i class="fas fa-cloud-rain"></i>
+                            </div>
+                            <h5>Rainfall</h5>
+                            <div class="session-description">Rhythmic rain sounds to ease the mind into calm</div>
+                            <button class="btn play-btn" onclick="window.location.href='rainfall.html'">Play Session</button>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-icon" style="background-color: #1abc9c;">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <h5>Mountain Stream</h5>
+                            <div class="session-description">Flowing water that fosters clarity and quiet focus</div>
+                            <button class="btn play-btn" onclick="window.location.href='mountain-stream.html'">Play Session</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="session-category">
+                    <h4><i class="fas fa-music"></i> Harmony & Healing Music</h4>
+                    <p>Let sound guide your healing through deep, meditative tones.</p>
+                    <div class="session-grid">
+                        <div class="session-card">
+                            <div class="session-icon" style="background-color: #7d3c98;">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <h5>Binaural Beats</h5>
+                            <div class="session-description">Brainwave entrainment to support deep focus and relaxation</div>
+                            <button class="btn play-btn" onclick="window.location.href='binaural-beats.html'">Play Session</button>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-icon" style="background-color: #2980b9;">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <h5>Ambient Space</h5>
+                            <div class="session-description">Ethereal, atmospheric tones for an out-of-this-world calm</div>
+                            <button class="btn play-btn" onclick="window.location.href='ambient-space.html'">Play Session</button>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-icon" style="background-color: #c0392b;">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h5>Healing Frequencies</h5>
+                            <div class="session-description">Solfeggio tones for emotional balance and inner alignment</div>
+                            <button class="btn play-btn" onclick="window.location.href='healing-frequencies.html'">Play Session</button>
+                        </div>
+                        <div class="session-card">
+                            <div class="session-icon" style="background-color: #f39c12;">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <h5>Instrumental Music</h5>
+                            <div class="session-description">Soft, lyrical-free melodies to soothe and center your thoughts</div>
+                            <button class="btn play-btn" onclick="window.location.href='instrumental-music.html'">Play Session</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="call-to-action">
+                <h3>Your Moment of Calm Is Just One Play Away</h3>
+                <p>No matter what your day looks like, a moment of calm is always within reach.</p>
+                <p>Put on your headphones, take a deep breath, and let the Healing Wave flow through you.</p>
+            </div>
+
+            <div class="meditation-tips">
+                <h3>Meditation Tips for Beginners</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h4>Find Your Space</h4>
+                        <p>Choose a quiet, comfortable spot where you won't be disturbed. It could be a corner of your bedroom or any peaceful area.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Start Small</h4>
+                        <p>Begin with just 5 minutes daily. Even short sessions can be beneficial when done consistently.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Focus on Breath</h4>
+                        <p>When your mind wanders, gently bring your attention back to your breathing without judgment.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Be Consistent</h4>
+                        <p>Try to meditate at the same time each day to establish a routine. Morning sessions can set a positive tone for your day.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Healing Wave</h3>
+                <p>Your companion in mental wellness</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="calming-sessions.html">Sessions</a></li>
+                    <li><a href="quizzes.html">Quizzes</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Healing Wave. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js.main.js"></script>
+</body>
+</html>

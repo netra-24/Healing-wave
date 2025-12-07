@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Know Your Mood | Healing Wave</title>
+    <link href="https://fonts.googleapis.com/css2?family=Becken+Neue&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Inherit from main CSS variables */
+        :root {
+            --primary: #081F5C;
+            --secondary: #3a7577;
+            --accent: #FFDB58;
+            --light: #F2F0DE;
+            --light-gray: #D7DEE6;
+            --dark: #333;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+            --info: #0984e3;
+        }
+
+        /* Body and main structure */
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            max-width: 414px;
+            margin: 0 auto;
+            padding-top: 130px; /* For fixed header */
+        }
+
+        main {
+            padding: 0 20px;
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            background: white;
+            border-radius: 16px;
+            padding: 25px 20px;
+            margin: 20px 0 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 6px;
+            background: var(--light-gray);
+            margin-bottom: 25px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--secondary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Quiz Intro */
+        .quiz-intro {
+            margin-bottom: 30px;
+        }
+
+        .quiz-intro h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Becken Neue', sans-serif;
+            font-size: 1.6rem;
+        }
+
+        .quiz-intro h3 {
+            color: var(--secondary);
+            margin: 20px 0 10px;
+            font-size: 1.2rem;
+            font-family: 'Becken Neue', sans-serif;
+        }
+
+        .quiz-intro p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .quiz-intro strong {
+            color: var(--primary);
+        }
+
+        /* Feature Cards */
+        .intro-features {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .feature-card {
+            background: rgba(58, 117, 119, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .feature-card i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            min-height: 44px;
+            line-height: 44px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: 'Josefin Sans', sans-serif;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 219, 88, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-small {
+            min-height: 36px;
+            line-height: 36px;
+            padding: 0 18px;
+            font-size: 0.9rem;
+        }
+
+        /* Question Container */
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .question-number {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            color: var(--primary);
+        }
+
+        /* Options */
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            background: white;
+        }
+
+        .option:hover {
+            background: rgba(58, 117, 119, 0.05);
+            border-color: var(--secondary);
+        }
+
+        .option.selected {
+            background: rgba(58, 117, 119, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary);
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* Gender Selection */
+        .gender-selection {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0 30px;
+        }
+
+        .gender-btn {
+            padding: 20px 15px;
+            border-radius: 10px;
+            background: white;
+            border: 2px solid var(--light-gray);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .gender-btn:hover {
+            border-color: var(--secondary);
+            background: rgba(58, 117, 119, 0.05);
+        }
+
+        .gender-btn.selected {
+            background: rgba(58, 117, 119, 0.1);
+            border-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        .gender-btn i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .nav-buttons .btn {
+            flex: 1;
+            margin: 0;
+        }
+
+        /* Results */
+        .results-container {
+            background: rgba(242, 240, 222, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .results-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Becken Neue', sans-serif;
+        }
+
+        .results-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .results-description strong {
+            color: var(--primary);
+        }
+
+        /* Recommendations */
+        .recommendations h3 {
+            color: var(--primary);
+            margin: 25px 0 15px;
+            font-family: 'Becken Neue', sans-serif;
+            font-size: 1.3rem;
+        }
+
+        .recommendation-card {
+            background: rgba(58, 117, 119, 0.05);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            margin-top: 0;
+        }
+
+        .playlist-card {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid var(--light-gray);
+        }
+
+        .playlist-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .playlist-card i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-right: 15px;
+        }
+
+        .playlist-info h4 {
+            margin-bottom: 5px;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .playlist-info p {
+            color: #666;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+            line-height: 1.5;
+        }
+
+        .disclaimer strong {
+            color: var(--primary);
+        }
+
+        /* Screen Visibility */
+        #resultsScreen, #quizScreen, #genderScreen {
+            display: none;
+        }
+
+        #introScreen {
+            display: block;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+            max-width: 414px;
+            margin: 0 auto;
+        }
+
+        header.hide {
+            transform: translateY(-100%);
+        }
+
+        header.show {
+            transform: translateY(0);
+        }
+
+        .header-container {
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 414px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .title-container h1 {
+            font-family: 'Becken Neue', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0;
+            color: var(--primary);
+        }
+
+        .slogan {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            margin-top: -3px;
+        }
+
+        nav ul {
+            display: none; /* Hide nav on mobile */
+            list-style: none;
+            gap: 15px;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 30px 20px 20px;
+            margin-top: 30px;
+            border-radius: 20px 20px 0 0;
+            max-width: 414px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .footer-section {
+            margin-bottom: 15px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Becken Neue', sans-serif;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Touch optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .btn,
+            .option,
+            .gender-btn,
+            .playlist-card {
+                cursor: default;
+            }
+            
+            .btn:active,
+            .option:active,
+            .gender-btn:active,
+            .playlist-card:active {
+                opacity: 0.8;
+                transform: scale(0.98);
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .btn:hover,
+            .option:hover,
+            .gender-btn:hover,
+            .playlist-card:hover {
+                transform: none !important;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 414px) {
+            body {
+                padding-top: 110px;
+            }
+            
+            .quiz-container {
+                padding: 20px 15px;
+            }
+            
+            .question-text {
+                font-size: 1rem;
+            }
+            
+            .option {
+                padding: 12px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .gender-btn {
+                padding: 15px;
+            }
+            
+            .gender-btn i {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="show">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="public/logo.jpg" alt="Healing Wave Logo" class="logo">
+                <div class="title-container">
+                    <h1>Mood Survey</h1>
+                    <p class="slogan">know your current state</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="quiz-container">
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+
+            <!-- Introduction Screen -->
+            <div id="introScreen">
+                <div class="quiz-intro">
+                    <h2>What Is This Quiz?</h2>
+                    <p>This quiz is designed to help you understand your current emotional state by asking a series of personalized psychological questions. Based on your responses, we can recommend the most relevant mental health tests and curated playlists that suit your mood.</p>
+                    <p>Whether you're feeling anxious, low, restless, or simply confused—this quiz helps you figure out what's going on beneath the surface in just a few minutes.</p>
+
+                    <h3>How Our Quiz Helps You</h3>
+                    <div class="intro-features">
+                        <div class="feature-card">
+                            <i class="fas fa-compass"></i>
+                            <h3>Guides Your Next Step</h3>
+                            <p>Not sure whether you're feeling anxious, low, or just overwhelmed? We help you find the right test to explore what's going on.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-heart"></i>
+                            <h3>Emotional Relief</h3>
+                            <p>After your result, we suggest calming audio sessions—like ocean waves, healing frequencies, or ambient music—to match your emotional state.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Personal Insight</h3>
+                            <p>Our test gives you clarity. It helps you identify whether you're just going through a rough day or if it's time to explore deeper mental health tools.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="disclaimer">
+                        <p><i class="fas fa-lock"></i> No Logins. No Pressure. Everything is anonymous, fast, and focused on helping you feel better now.</p>
+                    </div>
+                </div>
+                <button class="btn" onclick="startQuiz()">Know Now <i class="fas fa-arrow-right"></i></button>
+            </div>
+
+            <!-- Gender Selection Screen -->
+            <div id="genderScreen">
+                <div class="quiz-intro">
+                    <h2>Let's Personalize Your Experience</h2>
+                    <p>To provide you with the most relevant questions, please select the gender identity that best represents you:</p>
+                </div>
+                
+                <div class="gender-selection">
+                    <div class="gender-btn" onclick="selectGender('male')">
+                        <i class="fas fa-mars"></i>
+                        Male
+                    </div>
+                    <div class="gender-btn" onclick="selectGender('female')">
+                        <i class="fas fa-venus"></i>
+                        Female
+                    </div>
+                    <div class="gender-btn" onclick="selectGender('neutral')">
+                        <i class="fas fa-genderless"></i>
+                        Neutral/Other
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="confirmGender()" id="confirmGenderBtn" disabled>Continue <i class="fas fa-arrow-right"></i></button>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quizScreen">
+                <div class="progress-info">
+                    <span>Question <span id="currentQuestion">1</span> of 12</span>
+                    <span><span id="answeredCount">0</span>/12 answered</span>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question-text" id="questionText"></div>
+                    <div class="options-container" id="optionsContainer"></div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()" disabled><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button class="btn" id="nextBtn" onclick="nextQuestion()">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultsScreen">
+                <div class="quiz-intro">
+                    <h2>Your Mood Analysis</h2>
+                </div>
+                
+                <div class="results-container">
+                    <div class="results-description" id="resultDescription"></div>
+                </div>
+                
+                <div class="recommendations">
+                    <h3>Recommended Next Steps</h3>
+                    <div class="recommendation-card" id="testRecommendation">
+                        <h3>Take a Deeper Dive</h3>
+                        <p id="recommendedTest"></p>
+                        <button class="btn btn-small" style="margin-top: 10px;" id="testBtn">Take This Test</button>
+                    </div>
+                    
+                    <h3 style="margin-top: 25px;">Curated Playlists For You</h3>
+                    <div id="playlistRecommendations"></div>
+                </div>
+                
+                <button class="btn btn-outline" onclick="restartQuiz()"><i class="fas fa-redo"></i> Retake Quiz</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Healing Wave</h3>
+                <p>Your companion in mental wellness</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="calming-sessions.html">Sessions</a></li>
+                    <li><a href="quizzes.html">Quizzes</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Healing Wave. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Disappearing Header JavaScript
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scrolling down & past 100px - hide header
+                header.classList.add('hide');
+                header.classList.remove('show');
+            } else {
+                // Scrolling up - show header
+                header.classList.add('show');
+                header.classList.remove('hide');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Quiz questions - some are gender-specific
+        const questions = {
+            neutral: [
+                { question: "How would you describe your overall mood today?", options: ["Exceptionally good", "Pretty good", "Neutral", "Somewhat low", "Very low"] },
+                { question: "How easy is it for you to concentrate on tasks right now?", options: ["Very easy", "Somewhat easy", "Neutral", "Somewhat difficult", "Very difficult"] },
+                { question: "How would you rate your energy levels today?", options: ["Very high", "Moderately high", "Average", "Moderately low", "Very low"] },
+                { question: "How often have you felt anxious or worried in the past week?", options: ["Rarely or never", "Occasionally", "Sometimes", "Frequently", "Almost constantly"] },
+                { question: "How would you describe your sleep quality recently?", options: ["Excellent", "Good", "Average", "Poor", "Very poor"] },
+                { question: "How often do you find yourself overthinking situations?", options: ["Almost never", "Rarely", "Sometimes", "Often", "Almost constantly"] },
+                { question: "How connected do you feel to others around you?", options: ["Very connected", "Somewhat connected", "Neutral", "Somewhat disconnected", "Very disconnected"] },
+                { question: "How often do you experience sudden mood changes?", options: ["Almost never", "Rarely", "Sometimes", "Often", "Very often"] },
+                { question: "How would you describe your appetite recently?", options: ["Very healthy", "Somewhat healthy", "Normal", "Somewhat unhealthy", "Very unhealthy"] },
+                { question: "How often do you feel overwhelmed by your emotions?", options: ["Almost never", "Rarely", "Sometimes", "Often", "Very often"] },
+                { question: "How optimistic do you feel about the near future?", options: ["Very optimistic", "Somewhat optimistic", "Neutral", "Somewhat pessimistic", "Very pessimistic"] },
+                { question: "How often do you engage in activities you enjoy?", options: ["Very often", "Often", "Sometimes", "Rarely", "Almost never"] }
+            ],
+            male: [
+                { question: "How would you describe your overall mood today?", options: ["Exceptionally good", "Pretty good", "Neutral", "Somewhat low", "Very low"] },
+                { question: "How easy is it for you to concentrate on tasks right now?", options: ["Very easy", "Somewhat easy", "Neutral", "Somewhat difficult", "Very difficult"] },
+                { question: "How would you rate your energy levels today?", options: ["Very high", "Moderately high", "Average", "Moderately low", "Very low"] },
+                { question: "How often have you felt irritable or angry without clear reason recently?", options: ["Rarely or never", "Occasionally", "Sometimes", "Frequently", "Almost constantly"] },
+                { question: "How would you describe your sleep quality recently?", options: ["Excellent", "Good", "Average", "Poor", "Very poor"] },
+                { question: "How often do you withdraw from social situations?", options: ["Almost never", "Rarely", "Sometimes", "Often", "Almost always"] },
+                { question: "How connected do you feel to others around you?", options: ["Very connected", "Somewhat connected", "Neutral", "Somewhat disconnected", "Very disconnected"] },
+                { question: "How often do you experience sudden mood changes?", options: ["Almost never", "Rarely", "Sometimes", "Often", "Very often"] },
+                { question: "How would you describe your motivation levels recently?", options: ["Very high", "Moderately high", "Average", "Moderately low", "Very low"] },
+                { question: "How often do you feel restless or unable to relax?", options: ["Almost never", "Rarely", "Sometimes", "Often", "Very often"] },
+                { question: "How optimistic do you feel about the near future?", options: ["Very optimistic", "Somewhat optimistic", "Neutral", "Somewhat pessimistic", "Very pessimistic"] },
+                { question: "How often do you engage in physical activities or exercise?", options: ["Very often", "Often", "Sometimes", "Rarely", "Almost never"] }
+            ],
+            female: [
+                { question: "How would you describe your overall mood today?", options: ["Exceptionally good", "Pretty good", "Neutral", "Somewhat low", "Very low"] },
+                { question: "How easy is it for you to concentrate on tasks right now?", options: ["Very easy", "Somewhat easy", "Neutral", "Somewhat difficult", "Very difficult"] },
+                { question: "How would you rate your energy levels today?", options: ["Very high", "Moderately high", "Average", "Moderately low", "Very low"] },
+                { question: "How often have you felt anxious or overwhelmed in the past week?", options: ["Rarely or never", "Occasionally", "Sometimes", "Frequently", "Almost constantly"] },
+                { question: "How would you describe your sleep quality recently?", options: ["Excellent", "Good", "Average", "Poor", "Very poor"] },
+                { question: "How often do you find yourself worrying about things outside your control?", options: ["Almost never", "Rarely", "Sometimes", "Often", "Almost constantly"] },
+                { question: "How connected do you feel to others around you?", options: ["Very connected", "Somewhat connected", "Neutral", "Somewhat disconnected", "Very disconnected"] },
+                { question: "How often do you experience emotional sensitivity to situations?", options: ["Almost never", "Rarely", "Sometimes", "Often", "Very often"] },
+                { question: "How would you describe your appetite recently?", options: ["Very healthy", "Somewhat healthy", "Normal", "Somewhat unhealthy", "Very unhealthy"] },
+                { question: "How often do you feel the need to take time for self-care?", options: ["Rarely need it", "Occasionally", "Sometimes", "Often", "Constantly need it"] },
+                { question: "How optimistic do you feel about the near future?", options: ["Very optimistic", "Somewhat optimistic", "Neutral", "Somewhat pessimistic", "Very pessimistic"] },
+                { question: "How often do you engage in activities that bring you joy?", options: ["Very often", "Often", "Sometimes", "Rarely", "Almost never"] }
+            ]
+        };
+
+        // Playlist recommendations based on mood with links
+        const playlists = {
+            overwhelmed: [
+                { 
+                    name: "Calming Sessions", 
+                    description: "Soothing sounds for relaxation and stress relief", 
+                    icon: "fas fa-spa",
+                    link: "calming-sessions.html#calming"
+                },
+                { 
+                    name: "Ocean Waves", 
+                    description: "Gentle ocean waves to calm your mind", 
+                    icon: "fas fa-water",
+                    link: "ocean-waves.html#ocean"
+                },
+                { 
+                    name: "Guided Meditation", 
+                    description: "Short sessions to help you find peace", 
+                    icon: "fas fa-om",
+                    link: "calming-sessions.html#meditation"
+                }
+            ],
+            restless: [
+                { 
+                    name: "Instrumental Focus", 
+                    description: "Lyric-free music to help concentration", 
+                    icon: "fas fa-music",
+                    link: "instrumental-music.html#instrumental"
+                },
+                { 
+                    name: "Healing Frequencies", 
+                    description: "Scientifically designed sound therapy", 
+                    icon: "fas fa-wave-square",
+                    link: "Healing-Frequencies.html#frequencies"
+                },
+                { 
+                    name: "Ambient Soundscapes", 
+                    description: "Environmental sounds to ground you", 
+                    icon: "fas fa-cloud",
+                    link: "ambient-space.html#ambient"
+                }
+            ],
+            sad: [
+                { 
+                    name: "Healing Frequencies", 
+                    description: "Therapeutic sounds for emotional recovery", 
+                    icon: "fas fa-heart",
+                    link: "Healing-Frequencies.html#healing"
+                },
+                { 
+                    name: "Rainfall Therapy", 
+                    description: "Gentle rain sounds for reflection", 
+                    icon: "fas fa-cloud-rain",
+                    link: "rainfall.html#rain"
+                },
+                { 
+                    name: "Comforting Melodies", 
+                    description: "Soft music for difficult moments", 
+                    icon: "fas fa-headphones",
+                    link: "calming-sessions.html#comfort"
+                }
+            ],
+            balanced: [
+                { 
+                    name: "Harmony & Music", 
+                    description: "Beautiful compositions to uplift", 
+                    icon: "fas fa-feather-alt",
+                    link: "calming-sessions.html#harmony"
+                },
+                { 
+                    name: "Positive Vibes", 
+                    description: "Uplifting tracks to maintain your mood", 
+                    icon: "fas fa-smile",
+                    link: "calming-sessions.html#positive"
+                },
+                { 
+                    name: "Nature's Symphony", 
+                    description: "Natural sounds blended with music", 
+                    icon: "fas fa-tree",
+                    link: "calming-sessions.html#nature"
+                }
+            ]
+        };
+
+        // Test recommendations based on symptom patterns with links
+        const testRecommendations = {
+            anxiety: {
+                test: "Anxiety Quiz",
+                description: "Your responses suggest signs of anxiety, worry, or restlessness. Our Anxiety Quiz can help you understand these feelings better.",
+                link: "anxiety-test.html"
+            },
+            depression: {
+                test: "Depression Quiz",
+                description: "Your answers indicate possible symptoms of sadness, lack of interest, or fatigue. Our Depression Quiz can provide more insight.",
+                link: "depression-test.html"
+            },
+            adhd: {
+                test: "ADHD Quiz",
+                description: "You seem to be experiencing difficulty focusing, overthinking, or hyperactivity. Our ADHD Quiz might help identify patterns.",
+                link: "adhd-test.html"
+            },
+            selfEsteem: {
+                test: "Self-Esteem Quiz",
+                description: "Your responses show possible mood swings, low self-worth, or sensitivity. Our Self-Esteem Quiz could be helpful.",
+                link: "self-esteem-test.html"
+            },
+            ocd: {
+                test: "OCD Quiz",
+                description: "You may be experiencing intrusive thoughts or a need for order/repetition. Our OCD Quiz can help explore this further.",
+                link: "ocd-test.html"
+            },
+            personality: {
+                test: "Personality Quiz",
+                description: "Your answers suggest questions about identity, decision fatigue, or emotional reactions. Our Personality Quiz might provide clarity.",
+                link: "personality-test.html"
+            },
+            stress: {
+                test: "Stress Quiz",
+                description: "You seem to be experiencing high stress, irritability, or physical tension. Our Stress Quiz can help assess your levels.",
+                link: "stress-level.html"
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = Array(12).fill(null);
+        let selectedGender = null;
+
+        // Start the quiz
+        function startQuiz() {
+            document.getElementById('introScreen').style.display = 'none';
+            document.getElementById('genderScreen').style.display = 'block';
+            updateProgressBar();
+        }
+
+        // Select gender
+        function selectGender(gender) {
+            selectedGender = gender;
+            const genderBtns = document.querySelectorAll('.gender-btn');
+            genderBtns.forEach(btn => btn.classList.remove('selected'));
+            
+            event.currentTarget.classList.add('selected');
+            document.getElementById('confirmGenderBtn').disabled = false;
+        }
+
+        // Confirm gender and start questions
+        function confirmGender() {
+            document.getElementById('genderScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            showQuestion();
+        }
+
+        // Show current question
+        function showQuestion() {
+            const question = questions[selectedGender][currentQuestion];
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('currentQuestion').textContent = currentQuestion + 1;
+            
+            // Update answered count
+            const answeredCount = answers.filter(a => a !== null).length;
+            document.getElementById('answeredCount').textContent = answeredCount;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (answers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.innerHTML = `
+                    <input type="radio" name="q${currentQuestion}" id="q${currentQuestion}_${index}" value="${index}" 
+                        ${answers[currentQuestion] === index ? 'checked' : ''}>
+                    <label for="q${currentQuestion}_${index}">${option}</label>
+                `;
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            updateProgressBar();
+            updateNavButtons();
+        }
+
+        // Select an option
+        function selectOption(index) {
+            answers[currentQuestion] = index;
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                if (i === index) {
+                    opt.classList.add('selected');
+                    const radio = opt.querySelector('input[type="radio"]');
+                    if (radio) radio.checked = true;
+                } else {
+                    opt.classList.remove('selected');
+                }
+            });
+            
+            // Update answered count
+            const answeredCount = answers.filter(a => a !== null).length;
+            document.getElementById('answeredCount').textContent = answeredCount;
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (currentQuestion < questions[selectedGender].length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Previous question
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            let progress = 0;
+            if (document.getElementById('introScreen').style.display !== 'none') {
+                progress = 0;
+            } else if (document.getElementById('genderScreen').style.display !== 'none') {
+                progress = 8;
+            } else if (document.getElementById('quizScreen').style.display !== 'none') {
+                progress = 16 + ((currentQuestion + 1) / questions[selectedGender].length) * 68;
+            } else {
+                progress = 100;
+            }
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Update navigation buttons
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = 
+                currentQuestion === questions[selectedGender].length - 1 ? 'See Results' : 'Next';
+        }
+
+        // Show results
+        function showResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+            updateProgressBar();
+            
+            // Calculate score (0-4 for each question, total 0-48)
+            const score = answers.reduce((sum, answer) => sum + (answer !== null ? answer : 0), 0);
+            const maxScore = questions[selectedGender].length * 4;
+            
+            // Analyze symptom patterns
+            const symptomPatterns = analyzeSymptoms(answers);
+            const recommendedTest = getRecommendedTest(symptomPatterns);
+            const moodType = getMoodType(score, maxScore);
+            
+            // Display results
+            let resultText = '';
+            if (score <= 12) {
+                resultText = "Your responses suggest you're currently in a <strong>positive emotional state</strong>. You report good mood, energy, and minimal emotional challenges. This is great to see! Consider maintaining whatever healthy habits are contributing to this state.";
+            } else if (score <= 24) {
+                resultText = "Your results indicate you're experiencing <strong>some emotional fluctuations</strong>. While you have many positive moments, there are also times of lower mood, anxiety, or stress. This is common and manageable with self-care and healthy coping strategies.";
+            } else if (score <= 36) {
+                resultText = "Your answers suggest <strong>significant emotional challenges</strong>. You're experiencing frequent low mood, anxiety, or other difficult emotions that may be affecting your daily life. These feelings are valid and deserve attention through self-care and potentially professional support.";
+            } else {
+                resultText = "Your responses indicate you're currently facing <strong>severe emotional distress</strong>. The frequency and intensity of difficult emotions you're experiencing suggest you could benefit from substantial support. Please consider reaching out to a mental health professional—you don't have to face this alone.";
+            }
+            
+            document.getElementById('resultDescription').innerHTML = resultText;
+            
+            // Show recommended test with link
+            document.getElementById('recommendedTest').textContent = recommendedTest.description;
+            const testBtn = document.getElementById('testBtn');
+            testBtn.textContent = `Take ${recommendedTest.test}`;
+            testBtn.onclick = function() {
+                window.location.href = recommendedTest.link;
+            };
+            
+            // Show playlists with links
+            const playlistContainer = document.getElementById('playlistRecommendations');
+            playlistContainer.innerHTML = '';
+            
+            playlists[moodType].forEach(playlist => {
+                const playlistElement = document.createElement('a');
+                playlistElement.className = 'playlist-card';
+                playlistElement.href = playlist.link;
+                playlistElement.innerHTML = `
+                    <i class="${playlist.icon}"></i>
+                    <div class="playlist-info">
+                        <h4>${playlist.name}</h4>
+                        <p>${playlist.description}</p>
+                    </div>
+                `;
+                playlistContainer.appendChild(playlistElement);
+            });
+        }
+
+        // Analyze symptom patterns from answers
+        function analyzeSymptoms(answers) {
+            // This is a simplified analysis - in a real app, you'd have more sophisticated pattern detection
+            const patterns = {
+                anxiety: answers[3] >= 3 || answers[5] >= 3, // Anxious/worried or overthinking
+                depression: answers[0] >= 3 || answers[2] >= 3 || answers[9] >= 3, // Low mood, low energy, overwhelmed
+                adhd: answers[1] >= 3 || answers[5] >= 3, // Difficulty concentrating or overthinking
+                selfEsteem: answers[7] >= 3 || answers[10] >= 3, // Mood swings or pessimism
+                ocd: answers[5] >= 4, // Frequent overthinking
+                stress: answers[3] >= 2 || answers[9] >= 2 // Anxious or overwhelmed
+            };
+            
+            return patterns;
+        }
+
+        // Get recommended test based on symptom patterns
+        function getRecommendedTest(patterns) {
+            if (patterns.anxiety && !patterns.depression) {
+                return testRecommendations.anxiety;
+            } else if (patterns.depression && !patterns.anxiety) {
+                return testRecommendations.depression;
+            } else if (patterns.adhd) {
+                return testRecommendations.adhd;
+            } else if (patterns.selfEsteem) {
+                return testRecommendations.selfEsteem;
+            } else if (patterns.ocd) {
+                return testRecommendations.ocd;
+            } else if (patterns.stress) {
+                return testRecommendations.stress;
+            } else {
+                return testRecommendations.personality;
+            }
+        }
+
+        // Determine mood type based on score
+        function getMoodType(score, maxScore) {
+            if (score <= maxScore * 0.25) {
+                return "balanced";
+            } else if (score <= maxScore * 0.5) {
+                // Check if more anxious or sad
+                const anxietyScore = answers[3] + answers[5];
+                const depressionScore = answers[0] + answers[2] + answers[9];
+                return anxietyScore > depressionScore ? "overwhelmed" : "sad";
+            } else if (score <= maxScore * 0.75) {
+                return "restless";
+            } else {
+                return "overwhelmed";
+            }
+        }
+
+        // Restart the quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            answers = Array(12).fill(null);
+            selectedGender = null;
+            
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('introScreen').style.display = 'block';
+            
+            // Reset gender selection
+            const genderBtns = document.querySelectorAll('.gender-btn');
+            genderBtns.forEach(btn => btn.classList.remove('selected'));
+            document.getElementById('confirmGenderBtn').disabled = true;
+            
+            updateProgressBar();
+        }
+    </script>
+</body>
+</html>
